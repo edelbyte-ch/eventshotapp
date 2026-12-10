@@ -5,6 +5,7 @@ import type { Metadata, Viewport } from 'next'
 import { Poppins } from 'next/font/google'
 import Script from 'next/script'
 import { Toaster } from 'sonner'
+import { UMAMI_BOT_FILTER_SCRIPT } from '@/lib/umami-bot-filter'
 
 const poppins = Poppins({
   weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
@@ -96,9 +97,14 @@ export default function RootLayout({
       >
         <main className="flex-1 flex flex-col">{children}</main>
         <Toaster />
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: statischer Bot-Filter, muss vor Umami laufen
+          dangerouslySetInnerHTML={{ __html: UMAMI_BOT_FILTER_SCRIPT }}
+        />
         <Script
           defer
           src="https://umami.edelbyte.ch/script.js"
+          data-before-send="umamiBeforeSend"
           data-website-id="81d33849-a760-41dd-9426-f32636c2d3ed"
         />
         {/* EdelDesk-Chat (KI-Assistent + Team), lädt erst nach dem Seitenaufbau */}
