@@ -10,7 +10,8 @@ export function getStripe() {
     }
 
     stripe = new Stripe(key, {
-      apiVersion: '2026-01-28.clover',
+      // Bewusst die bisherige API-Version behalten; das SDK-Typing kennt nur die neueste.
+      apiVersion: '2026-01-28.clover' as unknown as Stripe.LatestApiVersion,
     })
   }
 
