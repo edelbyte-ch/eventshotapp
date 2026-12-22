@@ -95,7 +95,7 @@ export function NewEventDialog({
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const lenis = (
-        window as { lenis?: { stop: () => void; start: () => void } }
+        window as unknown as { lenis?: { stop: () => void; start: () => void } }
       ).lenis
       if (lenis) {
         if (open) {
